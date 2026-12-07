@@ -330,7 +330,11 @@ const PATRONES = [
     { id: "adapter-enchufes", titulo: "Enchufes", tipo: "pruebas", origen: "UTEC",
       tarea: "Adapta un EnchufeAmericano a la interfaz EnchufeEuropeo sin modificar la forma de usar EnchufeAmericano.",
       pasos: ["EnchufeAmericano.conectarEnchufeAmericano(): muestra Enchufe americano conectado.", "El Adaptador implementa EnchufeEuropeo y recibe un EnchufeAmericano en su constructor.", "conectarEnchufeEuropeo(): usa internamente conectarEnchufeAmericano() y luego muestra Usando un adaptador europeo.", "La interfaz EnchufeEuropeo no lleva public."],
-      pistas: ["this.enchufeAmericano = enchufeAmericano;", "enchufeAmericano.conectarEnchufeAmericano();", "System.out.println(\"Usando un adaptador europeo.\");"] }
+      pistas: ["this.enchufeAmericano = enchufeAmericano;", "enchufeAmericano.conectarEnchufeAmericano();", "System.out.println(\"Usando un adaptador europeo.\");"] },
+    { id: "adapter-termometro", titulo: "Termómetro Celsius → Fahrenheit", tipo: "pruebas", origen: "UTEC",
+      tarea: "Adapta un TermometroCelsius (clase existente) a la interfaz TermometroFahrenheit que espera el cliente.",
+      pasos: ["TermometroCelsius: guarda la temperatura en el constructor y devuélvela en getTemperaturaCelsius().", "AdaptadorTermometro implementa TermometroFahrenheit y tiene un atributo de tipo TermometroCelsius.", "Su constructor recibe el TermometroCelsius y lo guarda.", "getTemperaturaFahrenheit(): pide los grados al termómetro adaptado y aplica (celsius * 9 / 5) + 32.", "Cuidado con la división entera: 9 / 5 vale 1 en Java; usa 9.0 / 5.0."],
+      pistas: ["this.temperatura = temperatura; y return temperatura;", "private TermometroCelsius termometroCelsius; public AdaptadorTermometro(TermometroCelsius t) { this.termometroCelsius = t; }", "return (termometroCelsius.getTemperaturaCelsius() * 9.0 / 5.0) + 32;"] }
   ] },
 
 { id: "decorator", nombre: "Decorator", cat: "estr",
@@ -424,7 +428,11 @@ const PATRONES = [
     { id: "proxy-roles", titulo: "Documentos por rol", tipo: "pruebas", origen: "UTEC",
       tarea: "Completa ProxyDocumento para verificar el rol antes de acceder y crear el documento real solo cuando haga falta (proxy de protección + virtual).",
       pasos: ["Constructor: guarda nombre y rol. No crees el DocumentoReal aquí (queda en null).", "mostrar(): el rol tiene permiso si es DOCENTE o ADMINISTRADOR, sin importar mayúsculas (equalsIgnoreCase y ||).", "Si tiene permiso y documentoReal es null, créalo con el nombre guardado.", "Con permiso, llama siempre a documentoReal.mostrar() (recién creado o ya existente).", "Sin permiso: muestra Acceso denegado para el rol: [rol] y no crees nada."],
-      pistas: ["boolean tienePermiso = \"DOCENTE\".equalsIgnoreCase(rol) || \"ADMINISTRADOR\".equalsIgnoreCase(rol);", "if (documentoReal == null) { documentoReal = new DocumentoReal(nombre); } documentoReal.mostrar();", "else { System.out.println(\"Acceso denegado para el rol: \" + rol); }"] }
+      pistas: ["boolean tienePermiso = \"DOCENTE\".equalsIgnoreCase(rol) || \"ADMINISTRADOR\".equalsIgnoreCase(rol);", "if (documentoReal == null) { documentoReal = new DocumentoReal(nombre); } documentoReal.mostrar();", "else { System.out.println(\"Acceso denegado para el rol: \" + rol); }"] },
+    { id: "proxy-documento", titulo: "ProxyDocumento", tipo: "pruebas", origen: "UTEC",
+      tarea: "Completa Documento (objeto real) y ProxyDocumento (proxy de protección): el proxy solo deja ver el contenido si tienePermiso es true.",
+      pasos: ["Documento: declara el atributo privado contenido y guárdalo en el constructor.", "Documento.verContenido(): muestra Contenido de Documento: seguido del contenido.", "ProxyDocumento: guarda el documento y el permiso en el constructor.", "ProxyDocumento.verContenido(): con permiso delega en documento.verContenido().", "Sin permiso muestra exactamente: Acceso denegado. No tienes permisos para ver el contenido de este documento."],
+      pistas: ["private String contenido; ... this.contenido = contenido;", "System.out.println(\"Contenido de Documento: \" + contenido);", "if (tienePermiso) { documento.verContenido(); } else { System.out.println(\"Acceso denegado. No tienes permisos para ver el contenido de este documento.\"); }"] }
   ] },
 
 { id: "abb", nombre: "Árbol binario de búsqueda", corto: "Árbol binario (ABB)", cat: "algo",
@@ -455,6 +463,21 @@ const PATRONES = [
       tarea: "Completa GestionarTareas: la misma tarea se guarda en una lista, una pila y una cola, y cada una elimina según su regla.",
       pasos: ["Constructor: inicializa lista, pila y cola vacías.", "agregarTarea: añade la tarea a las tres estructuras.", "eliminarTarea: en la lista elimina por nombre; en la pila quita la última (si no está vacía); en la cola quita la primera (si no está vacía).", "imprimirEstado: muestra Lista enlazada: [...], Pilas: [...] y Colas: [...]."],
       pistas: ["lista = new LinkedList<>(); pila = new Stack<>(); cola = new LinkedList<>();", "lista.add(tarea); pila.push(tarea); cola.offer(tarea);", "lista.remove(tarea); if (!pila.isEmpty()) pila.pop(); if (!cola.isEmpty()) cola.poll();"] }
+  ] },
+
+{ id: "dfs", nombre: "Recorrido en profundidad (DFS)", corto: "Grafos: DFS", cat: "algo",
+  intencion: "Recorre un grafo avanzando por un camino hasta el final antes de volver atrás y probar el siguiente.",
+  problema: "En una red de trenes con ciclos, si no recuerdas por dónde pasaste das vueltas para siempre. DFS usa una pila y un conjunto de visitados para recorrer cada estación una sola vez.",
+  analogia: "Explorar un laberinto con la mano en la pared: sigues un pasillo hasta el fondo y, al no poder avanzar, retrocedes a la última bifurcación.",
+  cuando: ["Saber si se puede llegar de una estación a otra", "Detectar ciclos o componentes conectados", "Resolver laberintos, ordenación topológica"],
+  estructura: "Map<String, List<String>> red   (lista de adyacencia)\nSet<String> visitadas\nStack<String> pila\n push(inicio)\n while (!pila.isEmpty())\n   actual = pop()\n   si no visitada → imprimir, marcar,\n                    push(vecinos en orden inverso)",
+  enJava: ["Map<String, List<String>> como lista de adyacencia", "HashSet para visitados", "Stack o ArrayDeque como pila"],
+  ojo: "Pregunta de examen: DFS usa una PILA (LIFO); BFS usa una COLA (FIFO). Se invierten los vecinos para que el primero de la lista sea el primero en salir de la pila. No inviertas la lista del mapa: haz una copia.",
+  ejercicios: [
+    { id: "dfs-red-trenes", titulo: "Red de trenes (DFS iterativa)", tipo: "pruebas", origen: "UTEC",
+      tarea: "Completa dfsIterativa: recorre la red de trenes en profundidad desde la estación inicial, imprimiendo cada estación (una por línea) la primera vez que se visita.",
+      pasos: ["Crea un Set<String> de visitadas y una Stack<String>; agrega la estación inicial a la pila.", "Mientras la pila no esté vacía, saca la estación actual con pop().", "Si no fue visitada: imprímela con println y márcala como visitada.", "Obtén sus vecinos como copia: new ArrayList<>(red.getOrDefault(actual, new ArrayList<>())).", "Invierte la copia con Collections.reverse y apila cada vecino que no esté visitado."],
+      pistas: ["Set<String> visitadas = new HashSet<>(); Stack<String> pila = new Stack<>(); pila.push(inicio);", "while (!pila.isEmpty()) { String actual = pila.pop(); if (!visitadas.contains(actual)) { System.out.println(actual); visitadas.add(actual); ... } }", "List<String> vecinos = new ArrayList<>(red.getOrDefault(actual, new ArrayList<>())); Collections.reverse(vecinos); for (String v : vecinos) if (!visitadas.contains(v)) pila.push(v);"] }
   ] },
 
 { id: "mochila", nombre: "Problema de la mochila", corto: "Mochila (recursión)", cat: "algo",

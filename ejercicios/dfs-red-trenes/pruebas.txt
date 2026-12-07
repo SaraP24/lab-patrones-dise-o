@@ -1,0 +1,99 @@
+### PRUEBA
+// Caso 1: red con forma de árbol desde la estación Central
+Map<String, List<String>> red = new HashMap<>();
+red.put("Central", List.of("Norte", "Sur"));
+red.put("Norte", List.of("Central", "Puerto"));
+red.put("Sur", List.of("Central", "Estadio"));
+red.put("Puerto", List.of("Norte"));
+red.put("Estadio", List.of("Sur"));
+DFSRedTrenes.dfsIterativa(red, "Central");
+### ESPERADO
+Central
+Norte
+Puerto
+Sur
+Estadio
+### PRUEBA
+// Caso 2: misma red, empezando desde una estación terminal
+Map<String, List<String>> red = new HashMap<>();
+red.put("Central", List.of("Norte", "Sur"));
+red.put("Norte", List.of("Central", "Puerto"));
+red.put("Sur", List.of("Central", "Estadio"));
+red.put("Puerto", List.of("Norte"));
+red.put("Estadio", List.of("Sur"));
+DFSRedTrenes.dfsIterativa(red, "Puerto");
+### ESPERADO
+Puerto
+Norte
+Central
+Sur
+Estadio
+### PRUEBA
+// Caso 3: red con ciclo (cada estación se visita una sola vez)
+Map<String, List<String>> red = new HashMap<>();
+red.put("A", List.of("B", "C"));
+red.put("B", List.of("C"));
+red.put("C", List.of("A"));
+DFSRedTrenes.dfsIterativa(red, "A");
+### ESPERADO
+A
+B
+C
+### PRUEBA
+// Caso 4: estación sin conexiones
+Map<String, List<String>> red = new HashMap<>();
+red.put("Aislada", List.of());
+DFSRedTrenes.dfsIterativa(red, "Aislada");
+### ESPERADO
+Aislada
+### PRUEBA
+// Caso 5: las estaciones de otra línea no conectada no se visitan
+Map<String, List<String>> red = new HashMap<>();
+red.put("Este", List.of("Oeste"));
+red.put("Oeste", List.of("Este"));
+red.put("Playa", List.of("Monte"));
+red.put("Monte", List.of("Playa"));
+DFSRedTrenes.dfsIterativa(red, "Este");
+### ESPERADO
+Este
+Oeste
+### PRUEBA
+// Caso 6: una estación vecina que no aparece como clave del mapa
+Map<String, List<String>> red = new HashMap<>();
+red.put("Origen", List.of("Medio", "Terminal"));
+red.put("Medio", List.of("Origen"));
+DFSRedTrenes.dfsIterativa(red, "Origen");
+### ESPERADO
+Origen
+Medio
+Terminal
+### PRUEBA
+// Caso 7: el recorrido profundiza antes de volver atrás
+Map<String, List<String>> red = new HashMap<>();
+red.put("1", List.of("2", "5"));
+red.put("2", List.of("3"));
+red.put("3", List.of("4"));
+red.put("4", List.of());
+red.put("5", List.of("6"));
+red.put("6", List.of());
+DFSRedTrenes.dfsIterativa(red, "1");
+### ESPERADO
+1
+2
+3
+4
+5
+6
+### PRUEBA
+// Caso 8: la lista original del mapa no se modifica
+List<String> conexiones = new ArrayList<>(List.of("X", "Y", "Z"));
+Map<String, List<String>> red = new HashMap<>();
+red.put("Base", conexiones);
+DFSRedTrenes.dfsIterativa(red, "Base");
+System.out.println(conexiones);
+### ESPERADO
+Base
+X
+Y
+Z
+[X, Y, Z]

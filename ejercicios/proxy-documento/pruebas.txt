@@ -1,0 +1,42 @@
+### PRUEBA
+// Caso 1: usuario con permiso
+Documento documento = new Documento("Informe anual 2026.");
+ProxyDocumento proxy = new ProxyDocumento(documento, true);
+proxy.verContenido();
+### ESPERADO
+Contenido de Documento: Informe anual 2026.
+### PRUEBA
+// Caso 2: usuario sin permiso
+Documento documento = new Documento("Informe anual 2026.");
+ProxyDocumento proxy = new ProxyDocumento(documento, false);
+proxy.verContenido();
+### ESPERADO
+Acceso denegado. No tienes permisos para ver el contenido de este documento.
+### PRUEBA
+// Caso 3: el Documento real se puede usar directamente
+Documento documento = new Documento("Acta de la reunión.");
+documento.verContenido();
+### ESPERADO
+Contenido de Documento: Acta de la reunión.
+### PRUEBA
+// Caso 4: contenido vacío con permiso
+ProxyDocumento proxy = new ProxyDocumento(new Documento(""), true);
+proxy.verContenido();
+### ESPERADO
+Contenido de Documento:
+### PRUEBA
+// Caso 5: dos proxies sobre el mismo documento, con distinto permiso
+Documento documento = new Documento("Notas del curso.");
+ProxyDocumento alumno = new ProxyDocumento(documento, false);
+ProxyDocumento docente = new ProxyDocumento(documento, true);
+alumno.verContenido();
+docente.verContenido();
+### ESPERADO
+Acceso denegado. No tienes permisos para ver el contenido de este documento.
+Contenido de Documento: Notas del curso.
+### PRUEBA
+// Caso 6: caracteres especiales con permiso
+ProxyDocumento proxy = new ProxyDocumento(new Documento("Clave: @#$%&*()"), true);
+proxy.verContenido();
+### ESPERADO
+Contenido de Documento: Clave: @#$%&*()

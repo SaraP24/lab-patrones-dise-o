@@ -1,0 +1,43 @@
+### PRUEBA
+// Caso 1: 0 °C es el punto de congelación (32 °F)
+TermometroCelsius termometro = new TermometroCelsius(0);
+TermometroFahrenheit adaptador = new AdaptadorTermometro(termometro);
+System.out.println(adaptador.getTemperaturaFahrenheit());
+### ESPERADO
+32.0
+### PRUEBA
+// Caso 2: 100 °C es el punto de ebullición (212 °F)
+TermometroFahrenheit adaptador = new AdaptadorTermometro(new TermometroCelsius(100));
+System.out.println(adaptador.getTemperaturaFahrenheit());
+### ESPERADO
+212.0
+### PRUEBA
+// Caso 3: -40 °C coincide con -40 °F
+TermometroFahrenheit adaptador = new AdaptadorTermometro(new TermometroCelsius(-40));
+System.out.println(adaptador.getTemperaturaFahrenheit());
+### ESPERADO
+-40.0
+### PRUEBA
+// Caso 4: temperatura corporal
+TermometroFahrenheit adaptador = new AdaptadorTermometro(new TermometroCelsius(37));
+System.out.println(adaptador.getTemperaturaFahrenheit());
+### ESPERADO
+98.6
+### PRUEBA
+// Caso 5: valor con decimales (evita la división entera 9 / 5 = 1)
+TermometroFahrenheit adaptador = new AdaptadorTermometro(new TermometroCelsius(25));
+System.out.println(adaptador.getTemperaturaFahrenheit());
+### ESPERADO
+77.0
+### PRUEBA
+// Caso 6: el termómetro original se sigue usando igual que antes
+TermometroCelsius termometro = new TermometroCelsius(21.5);
+System.out.println(termometro.getTemperaturaCelsius());
+### ESPERADO
+21.5
+### PRUEBA
+// Caso 7: temperatura negativa con decimales
+TermometroFahrenheit adaptador = new AdaptadorTermometro(new TermometroCelsius(-17.5));
+System.out.println(adaptador.getTemperaturaFahrenheit());
+### ESPERADO
+0.5
