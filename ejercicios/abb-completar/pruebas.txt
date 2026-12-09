@@ -1,0 +1,61 @@
+### PRUEBA
+ArbolBinarioBusqueda arbol = new ArbolBinarioBusqueda();
+int[] valores = {50, 30, 70, 20, 40, 60, 80};
+for (int v : valores) arbol.insertar(v);
+arbol.inOrder(arbol.raiz);
+### ESPERADO
+20 30 40 50 60 70 80
+### PRUEBA
+// Los valores repetidos no se insertan
+ArbolBinarioBusqueda arbol = new ArbolBinarioBusqueda();
+int[] valores = {15, 10, 15, 20, 10};
+for (int v : valores) arbol.insertar(v);
+arbol.inOrder(arbol.raiz);
+### ESPERADO
+10 15 20
+### PRUEBA
+// Árbol vacío: no imprime nada
+ArbolBinarioBusqueda arbol = new ArbolBinarioBusqueda();
+arbol.inOrder(arbol.raiz);
+System.out.println("(vacío)");
+### ESPERADO
+(vacío)
+### PRUEBA
+// Insertados en orden descendente: el inorden igual sale ascendente
+ArbolBinarioBusqueda arbol = new ArbolBinarioBusqueda();
+for (int v = 5; v >= 1; v--) arbol.insertar(v);
+arbol.inOrder(arbol.raiz);
+### ESPERADO
+1 2 3 4 5
+### PRUEBA
+// Estructura del árbol: menores a la izquierda, mayores a la derecha
+ArbolBinarioBusqueda arbol = new ArbolBinarioBusqueda();
+int[] valores = {50, 30, 70, 40};
+for (int v : valores) arbol.insertar(v);
+System.out.println("Raíz: " + arbol.raiz.valor);
+System.out.println("Izquierdo: " + arbol.raiz.izquierdo.valor);
+System.out.println("Derecho: " + arbol.raiz.derecho.valor);
+System.out.println("Derecho de 30: " + arbol.raiz.izquierdo.derecho.valor);
+System.out.println("Hoja 40 sin hijos: " + (arbol.raiz.izquierdo.derecho.izquierdo == null && arbol.raiz.izquierdo.derecho.derecho == null));
+### ESPERADO
+Raíz: 50
+Izquierdo: 30
+Derecho: 70
+Derecho de 30: 40
+Hoja 40 sin hijos: true
+### PRUEBA
+// inOrder también funciona desde un subárbol
+ArbolBinarioBusqueda arbol = new ArbolBinarioBusqueda();
+int[] valores = {50, 30, 70, 20, 40, 60, 80};
+for (int v : valores) arbol.insertar(v);
+arbol.inOrder(arbol.raiz.derecho);
+### ESPERADO
+60 70 80
+### PRUEBA
+// Números negativos
+ArbolBinarioBusqueda arbol = new ArbolBinarioBusqueda();
+int[] valores = {0, -5, 5, -10, 3};
+for (int v : valores) arbol.insertar(v);
+arbol.inOrder(arbol.raiz);
+### ESPERADO
+-10 -5 0 3 5

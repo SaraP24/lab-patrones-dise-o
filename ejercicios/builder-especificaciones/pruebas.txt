@@ -36,6 +36,10 @@ System.out.println("¿Objetos distintos? " + (builder.build() != builder.build()
 ¿Objetos distintos? true
 ### PRUEBA
 // El constructor de Computadora debe ser privado
-System.out.println("Constructor privado: " + java.lang.reflect.Modifier.isPrivate(Computadora.class.getDeclaredConstructor(String.class, int.class, String.class).getModifiers()));
+boolean todosPrivados = true;
+for (java.lang.reflect.Constructor<?> c : Computadora.class.getDeclaredConstructors()) {
+    if (!java.lang.reflect.Modifier.isPrivate(c.getModifiers())) todosPrivados = false;
+}
+System.out.println("Constructor privado: " + todosPrivados);
 ### ESPERADO
 Constructor privado: true

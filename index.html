@@ -455,7 +455,11 @@ const PATRONES = [
     { id: "abb", titulo: "Insertar y recorrer inorden", tipo: "pruebas", origen: "UTEC",
       tarea: "Completa Nodo y ArbolBinarioBusqueda para insertar enteros (sin repetidos) y recorrerlos en orden ascendente.",
       pasos: ["Nodo: valor, izquierdo y derecho (los hijos empiezan en null).", "raiz debe ser privado; inOrder() no recibe parámetros y empieza desde la raíz.", "insertar(valor) usa un método recursivo privado: menor a la izquierda, mayor a la derecha, repetidos se ignoran.", "Inorden: subárbol izquierdo → nodo actual → subárbol derecho, imprimiendo valor + \" \"."],
-      pistas: ["if (nodo == null) return new Nodo(valor);", "if (valor < nodo.valor) nodo.izquierdo = insertarRecursivo(nodo.izquierdo, valor); else if (valor > nodo.valor) nodo.derecho = ...; return nodo;", "if (nodo == null) return; inOrderRecursivo(nodo.izquierdo); System.out.print(nodo.valor + \" \"); inOrderRecursivo(nodo.derecho);"] }
+      pistas: ["if (nodo == null) return new Nodo(valor);", "if (valor < nodo.valor) nodo.izquierdo = insertarRecursivo(nodo.izquierdo, valor); else if (valor > nodo.valor) nodo.derecho = ...; return nodo;", "if (nodo == null) return; inOrderRecursivo(nodo.izquierdo); System.out.print(nodo.valor + \" \"); inOrderRecursivo(nodo.derecho);"] },
+    { id: "abb-completar", titulo: "Completar Nodo, insertar e inorden", tipo: "pruebas", origen: "UTEC",
+      tarea: "Completa los huecos: atributos y constructor de Nodo, el caso base de insertarRecursivo y las llamadas recursivas de inOrder(Nodo nodo).",
+      pasos: ["Nodo: declara int valor y las referencias Nodo izquierdo y Nodo derecho.", "Constructor de Nodo: asigna el valor recibido e inicializa ambos hijos en null.", "insertarRecursivo: si raiz es null, crea un nuevo Nodo con el valor y retórnalo.", "inOrder(nodo): primero llama recursivamente con nodo.izquierdo, luego imprime (ya está) y al final llama con nodo.derecho.", "Este inOrder recibe el nodo: se llama como arbol.inOrder(arbol.raiz)."],
+      pistas: ["int valor; Nodo izquierdo; Nodo derecho;", "this.valor = valor; this.izquierdo = null; this.derecho = null;", "if (raiz == null) { return new Nodo(valor); }", "inOrder(nodo.izquierdo); ... inOrder(nodo.derecho);"] }
   ] },
 
 { id: "estructuras", nombre: "Lista, pila y cola", corto: "Lista, pila y cola", cat: "algo",
@@ -489,7 +493,11 @@ const PATRONES = [
     { id: "bfs-red-metro", titulo: "Red de metro (BFS)", tipo: "pruebas", origen: "UTEC",
       tarea: "Completa bfsRedMetro: recorre la red de metro en anchura desde la estación inicial, imprimiendo cada estación seguida de un espacio (en una sola línea).",
       pasos: ["Completa los parámetros: Map<String, List<String>> redMetro y String inicio.", "Crea una Queue<String> (LinkedList) y un Set<String> visitados (HashSet).", "Agrega la estación inicial a la cola y márcala como visitada.", "Mientras la cola no esté vacía, saca la estación actual con poll().", "Por cada estación conectada no visitada: agrégala a la cola y márcala como visitada (al encolar, no al sacar)."],
-      pistas: ["public void bfsRedMetro(Map<String, List<String>> redMetro, String inicio)", "Queue<String> cola = new LinkedList<>(); Set<String> visitados = new HashSet<>(); cola.add(inicio); visitados.add(inicio);", "while (!cola.isEmpty()) { String estacionActual = cola.poll(); ... }", "cola.add(estacionConectada); visitados.add(estacionConectada);"] }
+      pistas: ["public void bfsRedMetro(Map<String, List<String>> redMetro, String inicio)", "Queue<String> cola = new LinkedList<>(); Set<String> visitados = new HashSet<>(); cola.add(inicio); visitados.add(inicio);", "while (!cola.isEmpty()) { String estacionActual = cola.poll(); ... }", "cola.add(estacionConectada); visitados.add(estacionConectada);"] },
+    { id: "bfs-red-metro-bucle", titulo: "Red de metro (BFS): escribe el bucle", tipo: "pruebas", origen: "UTEC",
+      tarea: "La cola, el conjunto de visitados y la estación inicial ya están preparados. Escribe tú todo el bucle BFS: imprime cada estación seguida de un espacio, en una sola línea.",
+      pasos: ["No borres lo que ya está: la cola, visitados y la estación inicial agregada y marcada.", "while (!cola.isEmpty()): saca la estación actual con poll().", "Imprímela con System.out.print(estacionActual + \" \").", "Recorre sus conexiones con redMetro.getOrDefault(estacionActual, new ArrayList<>()).", "Cada conexión no visitada: agrégala a la cola y márcala como visitada en el mismo momento."],
+      pistas: ["while (!cola.isEmpty()) { String estacionActual = cola.poll(); ... }", "System.out.print(estacionActual + \" \");", "for (String estacionConectada : redMetro.getOrDefault(estacionActual, new ArrayList<>())) { ... }", "if (!visitados.contains(estacionConectada)) { cola.add(estacionConectada); visitados.add(estacionConectada); }"] }
   ] },
 
 { id: "recursion", nombre: "Recursión: contar caminos", corto: "Recursión (escalera)", cat: "algo",
