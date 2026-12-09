@@ -1,0 +1,32 @@
+### PRUEBA
+System.out.println(new Escalera().contarFormas(0));
+### ESPERADO
+1
+### PRUEBA
+System.out.println(new Escalera().contarFormas(1));
+### ESPERADO
+1
+### PRUEBA
+System.out.println(new Escalera().contarFormas(2));
+### ESPERADO
+2
+### PRUEBA
+System.out.println(new Escalera().contarFormas(3));
+### ESPERADO
+4
+### PRUEBA
+System.out.println(new Escalera().contarFormas(4));
+### ESPERADO
+7
+### PRUEBA
+System.out.println(new Escalera().contarFormas(5));
+### ESPERADO
+13
+### PRUEBA
+System.out.println(new Escalera().contarFormas(10));
+### ESPERADO
+274
+### PRUEBA
+System.out.println(new Escalera().contarFormas(-2));
+### ESPERADO
+0

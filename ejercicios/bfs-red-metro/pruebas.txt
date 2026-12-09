@@ -1,0 +1,57 @@
+### PRUEBA
+// Caso 1: red con forma de árbol desde Central (nivel por nivel)
+Map<String, List<String>> red = new HashMap<>();
+red.put("Central", List.of("Norte", "Sur"));
+red.put("Norte", List.of("Central", "Puerto"));
+red.put("Sur", List.of("Central", "Estadio"));
+red.put("Puerto", List.of("Norte"));
+red.put("Estadio", List.of("Sur"));
+new BFSRedMetro().bfsRedMetro(red, "Central");
+### ESPERADO
+Central Norte Sur Puerto Estadio
+### PRUEBA
+// Caso 2: misma red, empezando desde una estación terminal
+Map<String, List<String>> red = new HashMap<>();
+red.put("Central", List.of("Norte", "Sur"));
+red.put("Norte", List.of("Central", "Puerto"));
+red.put("Sur", List.of("Central", "Estadio"));
+red.put("Puerto", List.of("Norte"));
+red.put("Estadio", List.of("Sur"));
+new BFSRedMetro().bfsRedMetro(red, "Puerto");
+### ESPERADO
+Puerto Norte Central Sur Estadio
+### PRUEBA
+// Caso 3: red con ciclo (cada estación se visita una sola vez)
+Map<String, List<String>> red = new HashMap<>();
+red.put("A", List.of("B", "C"));
+red.put("B", List.of("C"));
+red.put("C", List.of("A"));
+new BFSRedMetro().bfsRedMetro(red, "A");
+### ESPERADO
+A B C
+### PRUEBA
+// Caso 4: BFS no es DFS: visita todos los vecinos antes de profundizar
+Map<String, List<String>> red = new HashMap<>();
+red.put("A", List.of("B", "C", "D"));
+red.put("B", List.of("E"));
+red.put("C", List.of("F"));
+red.put("E", List.of("G"));
+new BFSRedMetro().bfsRedMetro(red, "A");
+### ESPERADO
+A B C D E F G
+### PRUEBA
+// Caso 5: estación sin conexiones
+Map<String, List<String>> red = new HashMap<>();
+red.put("A", List.of("B"));
+new BFSRedMetro().bfsRedMetro(red, "Z");
+### ESPERADO
+Z
+### PRUEBA
+// Caso 6: estaciones no alcanzables no aparecen
+Map<String, List<String>> red = new HashMap<>();
+red.put("A", List.of("B"));
+red.put("B", List.of("A"));
+red.put("X", List.of("Y"));
+new BFSRedMetro().bfsRedMetro(red, "A");
+### ESPERADO
+A B

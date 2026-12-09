@@ -465,19 +465,38 @@ const PATRONES = [
       pistas: ["lista = new LinkedList<>(); pila = new Stack<>(); cola = new LinkedList<>();", "lista.add(tarea); pila.push(tarea); cola.offer(tarea);", "lista.remove(tarea); if (!pila.isEmpty()) pila.pop(); if (!cola.isEmpty()) cola.poll();"] }
   ] },
 
-{ id: "dfs", nombre: "Recorrido en profundidad (DFS)", corto: "Grafos: DFS", cat: "algo",
-  intencion: "Recorre un grafo avanzando por un camino hasta el final antes de volver atrás y probar el siguiente.",
-  problema: "En una red de trenes con ciclos, si no recuerdas por dónde pasaste das vueltas para siempre. DFS usa una pila y un conjunto de visitados para recorrer cada estación una sola vez.",
-  analogia: "Explorar un laberinto con la mano en la pared: sigues un pasillo hasta el fondo y, al no poder avanzar, retrocedes a la última bifurcación.",
-  cuando: ["Saber si se puede llegar de una estación a otra", "Detectar ciclos o componentes conectados", "Resolver laberintos, ordenación topológica"],
-  estructura: "Map<String, List<String>> red   (lista de adyacencia)\nSet<String> visitadas\nStack<String> pila\n push(inicio)\n while (!pila.isEmpty())\n   actual = pop()\n   si no visitada → imprimir, marcar,\n                    push(vecinos en orden inverso)",
-  enJava: ["Map<String, List<String>> como lista de adyacencia", "HashSet para visitados", "Stack o ArrayDeque como pila"],
+{ id: "dfs", nombre: "Recorridos en grafos (DFS y BFS)", corto: "Grafos: DFS y BFS", cat: "algo",
+  intencion: "DFS recorre un grafo avanzando por un camino hasta el final antes de volver atrás; BFS lo recorre por niveles, visitando primero todos los vecinos.",
+  problema: "En una red de trenes o metro con ciclos, si no recuerdas por dónde pasaste das vueltas para siempre. DFS usa una pila y BFS una cola, ambos con un conjunto de visitados para recorrer cada estación una sola vez.",
+  analogia: "DFS: explorar un laberinto con la mano en la pared, hasta el fondo y luego retroceder. BFS: una piedra en el agua, las ondas se expanden anillo por anillo.",
+  cuando: ["Saber si se puede llegar de una estación a otra", "Detectar ciclos o componentes conectados", "BFS: camino con menos paradas (grafo sin pesos)", "DFS: laberintos, ordenación topológica"],
+  estructura: "DFS (pila)\n push(inicio)\n while (!pila.isEmpty())\n   actual = pop()\n   si no visitada → imprimir, marcar,\n                    push(vecinos en orden inverso)\n\nBFS (cola)\n add(inicio); marcar(inicio)\n while (!cola.isEmpty())\n   actual = poll(); imprimir\n   por cada vecino no visitado → add, marcar",
+  enJava: ["Map<String, List<String>> como lista de adyacencia", "HashSet para visitados", "Stack o ArrayDeque como pila (DFS)", "Queue<String> cola = new LinkedList<>() (BFS)"],
   ojo: "Pregunta de examen: DFS usa una PILA (LIFO); BFS usa una COLA (FIFO). Se invierten los vecinos para que el primero de la lista sea el primero en salir de la pila. No inviertas la lista del mapa: haz una copia.",
   ejercicios: [
     { id: "dfs-red-trenes", titulo: "Red de trenes (DFS iterativa)", tipo: "pruebas", origen: "UTEC",
       tarea: "Completa dfsIterativa: recorre la red de trenes en profundidad desde la estación inicial, imprimiendo cada estación (una por línea) la primera vez que se visita.",
       pasos: ["Crea un Set<String> de visitadas y una Stack<String>; agrega la estación inicial a la pila.", "Mientras la pila no esté vacía, saca la estación actual con pop().", "Si no fue visitada: imprímela con println y márcala como visitada.", "Obtén sus vecinos como copia: new ArrayList<>(red.getOrDefault(actual, new ArrayList<>())).", "Invierte la copia con Collections.reverse y apila cada vecino que no esté visitado."],
-      pistas: ["Set<String> visitadas = new HashSet<>(); Stack<String> pila = new Stack<>(); pila.push(inicio);", "while (!pila.isEmpty()) { String actual = pila.pop(); if (!visitadas.contains(actual)) { System.out.println(actual); visitadas.add(actual); ... } }", "List<String> vecinos = new ArrayList<>(red.getOrDefault(actual, new ArrayList<>())); Collections.reverse(vecinos); for (String v : vecinos) if (!visitadas.contains(v)) pila.push(v);"] }
+      pistas: ["Set<String> visitadas = new HashSet<>(); Stack<String> pila = new Stack<>(); pila.push(inicio);", "while (!pila.isEmpty()) { String actual = pila.pop(); if (!visitadas.contains(actual)) { System.out.println(actual); visitadas.add(actual); ... } }", "List<String> vecinos = new ArrayList<>(red.getOrDefault(actual, new ArrayList<>())); Collections.reverse(vecinos); for (String v : vecinos) if (!visitadas.contains(v)) pila.push(v);"] },
+    { id: "bfs-red-metro", titulo: "Red de metro (BFS)", tipo: "pruebas", origen: "UTEC",
+      tarea: "Completa bfsRedMetro: recorre la red de metro en anchura desde la estación inicial, imprimiendo cada estación seguida de un espacio (en una sola línea).",
+      pasos: ["Completa los parámetros: Map<String, List<String>> redMetro y String inicio.", "Crea una Queue<String> (LinkedList) y un Set<String> visitados (HashSet).", "Agrega la estación inicial a la cola y márcala como visitada.", "Mientras la cola no esté vacía, saca la estación actual con poll().", "Por cada estación conectada no visitada: agrégala a la cola y márcala como visitada (al encolar, no al sacar)."],
+      pistas: ["public void bfsRedMetro(Map<String, List<String>> redMetro, String inicio)", "Queue<String> cola = new LinkedList<>(); Set<String> visitados = new HashSet<>(); cola.add(inicio); visitados.add(inicio);", "while (!cola.isEmpty()) { String estacionActual = cola.poll(); ... }", "cola.add(estacionConectada); visitados.add(estacionConectada);"] }
+  ] },
+
+{ id: "recursion", nombre: "Recursión: contar caminos", corto: "Recursión (escalera)", cat: "algo",
+  intencion: "Resolver un problema reduciéndolo a versiones más pequeñas de sí mismo hasta llegar a un caso base trivial.",
+  problema: "¿De cuántas formas se puede subir una escalera de n escalones dando pasos de 1, 2 o 3? Enumerarlas a mano es inviable; la recursión suma las formas según cuál fue el último paso.",
+  analogia: "Para llegar al escalón n, el último paso vino del n-1, del n-2 o del n-3: las formas totales son la suma de las formas de llegar a cada uno.",
+  cuando: ["Problemas de conteo de combinaciones o caminos", "Cuando la solución se define en función de subproblemas más pequeños"],
+  estructura: "contarFormas(n)\n ├─ n < 0   → 0   (te pasaste: camino inválido)\n ├─ n == 0  → 1   (llegaste justo: 1 forma)\n └─ contarFormas(n-1) + contarFormas(n-2) + contarFormas(n-3)",
+  enJava: ["Método recursivo con casos base", "Memoización con int[] o HashMap para evitar recálculos"],
+  ojo: "Siempre pon primero los casos base, o la recursión no termina (StackOverflowError). La versión pura es exponencial (≈3^n llamadas); con memoización es O(n).",
+  ejercicios: [
+    { id: "escalera", titulo: "Escalera (pasos de 1, 2 o 3)", tipo: "pruebas", origen: "UTEC",
+      tarea: "Completa contarFormas: devuelve de cuántas formas distintas se puede subir una escalera de n escalones dando pasos de 1, 2 o 3 escalones.",
+      pasos: ["Caso base: si n es menor que 0, no es posible llegar a la cima: devuelve 0.", "Caso base: si n es exactamente 0, hay 1 forma (quedarse): devuelve 1.", "Caso recursivo: suma las formas de llegar con n - 1, n - 2 y n - 3."],
+      pistas: ["if (n < 0) { return 0; }", "if (n == 0) { return 1; }", "return contarFormas(n - 1) + contarFormas(n - 2) + contarFormas(n - 3);"] }
   ] },
 
 { id: "mochila", nombre: "Problema de la mochila", corto: "Mochila (recursión)", cat: "algo",

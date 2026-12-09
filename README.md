@@ -7,7 +7,7 @@ Página interactiva para estudiar patrones de diseño y estructuras de datos en 
 - **Creacionales:** Builder, Abstract Factory, Factory Method, Prototype, Singleton
 - **Comportamiento:** Observer, Strategy
 - **Estructurales:** Adapter, Decorator, Composite, DAO, Facade, Proxy
-- **Estructuras y algoritmos:** árbol binario de búsqueda, lista/pila/cola, recorrido en profundidad (DFS), problema de la mochila
+- **Estructuras y algoritmos:** árbol binario de búsqueda, lista/pila/cola, recorridos en grafos (DFS y BFS), recursión (escalera), problema de la mochila
 - **Repaso:** test teórico de opción múltiple y tablas comparativas
 
 Cada patrón tiene teoría (problema, analogía, estructura, uso en Java) y al menos dos ejercicios:
