@@ -1,0 +1,26 @@
+### PRUEBA
+ConfiguracionSistema config = ConfiguracionSistema.getInstancia();
+System.out.println("Host: " + config.getHostUrl());
+### ESPERADO
+Host: http://localhost
+### PRUEBA
+ConfiguracionSistema config = ConfiguracionSistema.getInstancia();
+System.out.println("Puerto: " + config.getPuerto());
+### ESPERADO
+Puerto: 8080
+### PRUEBA
+ConfiguracionSistema config = ConfiguracionSistema.getInstancia();
+System.out.println(config.getHostUrl() + ":" + config.getPuerto());
+### ESPERADO
+http://localhost:8080
+### PRUEBA
+ConfiguracionSistema config1 = ConfiguracionSistema.getInstancia();
+ConfiguracionSistema config2 = ConfiguracionSistema.getInstancia();
+System.out.println("Misma instancia: " + (config1 == config2));
+### ESPERADO
+Misma instancia: true
+### PRUEBA
+// El constructor debe ser privado
+System.out.println("Constructor privado: " + java.lang.reflect.Modifier.isPrivate(ConfiguracionSistema.class.getDeclaredConstructor().getModifiers()));
+### ESPERADO
+Constructor privado: true

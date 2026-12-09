@@ -204,7 +204,11 @@ const PATRONES = [
     { id: "builder-computadora", titulo: "Computadoras", tipo: "pruebas",
       tarea: "Completa el Builder de Computadora: el procesador es obligatorio y el resto de componentes tiene valores por defecto.",
       pasos: ["Constructor privado de Computadora: copia los cuatro valores desde el builder.", "memoriaRam(), almacenamiento() y tarjetaGrafica(): guarda el valor y devuelve this para poder encadenar.", "build(): si memoriaRam es menor o igual a 0, lanza IllegalArgumentException(\"La memoria RAM debe ser mayor que 0\").", "build(): devuelve new Computadora(this)."],
-      pistas: ["this.procesador = builder.procesador; (y lo mismo con los otros tres)", "public Builder memoriaRam(int memoriaRam) { this.memoriaRam = memoriaRam; return this; }", "if (memoriaRam <= 0) throw new IllegalArgumentException(\"La memoria RAM debe ser mayor que 0\"); return new Computadora(this);"] }
+      pistas: ["this.procesador = builder.procesador; (y lo mismo con los otros tres)", "public Builder memoriaRam(int memoriaRam) { this.memoriaRam = memoriaRam; return this; }", "if (memoriaRam <= 0) throw new IllegalArgumentException(\"La memoria RAM debe ser mayor que 0\"); return new Computadora(this);"] },
+    { id: "builder-especificaciones", titulo: "ComputadoraBuilder (especificaciones)", tipo: "pruebas", origen: "UTEC",
+      tarea: "Completa la clase interna estática ComputadoraBuilder: métodos set encadenables y un build() que crea la Computadora con su constructor privado.",
+      pasos: ["Constructor privado de Computadora: guarda procesador, ram y almacenamiento en los atributos final.", "mostrarEspecificaciones(): imprime Procesador: X, RAM: NGB, Almacenamiento: Y.", "ComputadoraBuilder: declara los atributos procesador, ram y almacenamiento.", "setProcesador(), setRam() y setAlmacenamiento(): guardan el valor y devuelven this para poder encadenar.", "build(): devuelve new Computadora(procesador, ram, almacenamiento)."],
+      pistas: ["this.procesador = procesador; this.ram = ram; this.almacenamiento = almacenamiento;", "System.out.println(\"Procesador: \" + procesador + \", RAM: \" + ram + \"GB, Almacenamiento: \" + almacenamiento);", "public ComputadoraBuilder setRam(int ram) { this.ram = ram; return this; }", "return new Computadora(procesador, ram, almacenamiento);"] }
   ] },
 
 { id: "abstract-factory", nombre: "Abstract Factory", cat: "crea",
@@ -276,7 +280,11 @@ const PATRONES = [
     { id: "singleton-configuracion", titulo: "Configuración del sistema", tipo: "pruebas", origen: "UTEC",
       tarea: "Completa ConfiguracionSistema para que todas las partes de la aplicación usen el mismo objeto de configuración.",
       pasos: ["Constructor privado: asigna \"Español\" al atributo idioma.", "getInstancia(): si instancia es null, crea un ConfiguracionSistema y guárdalo en instancia.", "Después de la comprobación, devuelve instancia (tanto si se acaba de crear como si ya existía).", "getIdioma(): devuelve idioma. setIdioma(): guarda el valor usando this.", "No cambies la visibilidad del constructor ni crees un objeto nuevo en cada llamada."],
-      pistas: ["this.idioma = \"Español\";", "if (instancia == null) { instancia = new ConfiguracionSistema(); } return instancia;", "public void setIdioma(String idioma) { this.idioma = idioma; }"] }
+      pistas: ["this.idioma = \"Español\";", "if (instancia == null) { instancia = new ConfiguracionSistema(); } return instancia;", "public void setIdioma(String idioma) { this.idioma = idioma; }"] },
+    { id: "singleton-host-puerto", titulo: "Configuración: host y puerto", tipo: "pruebas", origen: "UTEC",
+      tarea: "Completa ConfiguracionSistema como Singleton: una única instancia con la URL del host y el puerto del sistema.",
+      pasos: ["Constructor privado: asigna \"http://localhost\" a hostUrl y 8080 a puerto.", "getInstancia(): si instancia es null, crea un ConfiguracionSistema y guárdalo en instancia.", "Después de la comprobación, devuelve instancia.", "getHostUrl() y getPuerto(): devuelven el valor de cada atributo.", "No cambies la visibilidad del constructor (debe seguir siendo private)."],
+      pistas: ["this.hostUrl = \"http://localhost\"; this.puerto = 8080;", "if (instancia == null) { instancia = new ConfiguracionSistema(); } return instancia;", "return hostUrl;  /  return puerto;"] }
   ] },
 
 { id: "observer", nombre: "Observer", cat: "comp",

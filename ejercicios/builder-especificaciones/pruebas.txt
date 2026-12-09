@@ -1,0 +1,41 @@
+### PRUEBA
+Computadora pc = new Computadora.ComputadoraBuilder()
+        .setProcesador("Intel i7")
+        .setRam(16)
+        .setAlmacenamiento("512GB SSD")
+        .build();
+pc.mostrarEspecificaciones();
+### ESPERADO
+Procesador: Intel i7, RAM: 16GB, Almacenamiento: 512GB SSD
+### PRUEBA
+Computadora pc = new Computadora.ComputadoraBuilder()
+        .setAlmacenamiento("1TB HDD")
+        .setRam(8)
+        .setProcesador("AMD Ryzen 5")
+        .build();
+pc.mostrarEspecificaciones();
+### ESPERADO
+Procesador: AMD Ryzen 5, RAM: 8GB, Almacenamiento: 1TB HDD
+### PRUEBA
+// Atributos sin asignar quedan con su valor por defecto
+Computadora pc = new Computadora.ComputadoraBuilder().setProcesador("Intel i3").build();
+pc.mostrarEspecificaciones();
+### ESPERADO
+Procesador: Intel i3, RAM: 0GB, Almacenamiento: null
+### PRUEBA
+Computadora.ComputadoraBuilder builder = new Computadora.ComputadoraBuilder();
+System.out.println("¿Devuelve el mismo builder? " + (builder.setRam(32) == builder && builder.setProcesador("M2") == builder && builder.setAlmacenamiento("2TB SSD") == builder));
+builder.build().mostrarEspecificaciones();
+### ESPERADO
+¿Devuelve el mismo builder? true
+Procesador: M2, RAM: 32GB, Almacenamiento: 2TB SSD
+### PRUEBA
+Computadora.ComputadoraBuilder builder = new Computadora.ComputadoraBuilder().setProcesador("Intel i5").setRam(16).setAlmacenamiento("256GB SSD");
+System.out.println("¿Objetos distintos? " + (builder.build() != builder.build()));
+### ESPERADO
+¿Objetos distintos? true
+### PRUEBA
+// El constructor de Computadora debe ser privado
+System.out.println("Constructor privado: " + java.lang.reflect.Modifier.isPrivate(Computadora.class.getDeclaredConstructor(String.class, int.class, String.class).getModifiers()));
+### ESPERADO
+Constructor privado: true
